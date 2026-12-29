@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera la web estática en publico/. Sin dependencias: python3 construir.py"""
+"""Genera la web estática en docs/. Sin dependencias: python3 construir.py"""
 import json, math, sys
 from html import escape
 from pathlib import Path
@@ -105,7 +105,7 @@ def tam_webp(f):
     return f'width="{w}" height="{h}"'
 
 
-P = R / "publico"
+P = R / "docs"
 TAM = {f.stem: tam_webp(f) for f in (P / "img").glob("*.webp")}
 (P / "en").mkdir(exist_ok=True)
 (P / ".well-known").mkdir(exist_ok=True)
