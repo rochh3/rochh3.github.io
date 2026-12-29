@@ -18,13 +18,13 @@ PROYECTOS = [
          como=("Cada taxi se autentica por TLS y habla con la central en AES-256-GCM, con clave propia y contador anti-replay. Si uno cae, su cliente pasa a otro taxi libre. Proyecto universitario de sistemas distribuidos.",
                "Each taxi authenticates over TLS and talks to the control centre in AES-256-GCM, with its own key and an anti-replay counter. If one fails, its customer moves to a free taxi. University project on distributed systems."),
          tec="Python, Kafka, FastAPI, Docker, TLS", repo="easycab"),
-    dict(id="nitido", nombre="Nítido", tipo="g", ritmo="iso", senal="Iso G 4s", x=806, y=500, ano="2026", img="nitido",
+    dict(id="nitido", nombre="Nítido", tipo="g", ritmo="iso", senal="Iso G 4s", x=806, y=545, ano="2026", img="nitido",
          que=("Limpia, vigila y explica tu Windows, con una IA que no toca nada sin tu permiso.",
               "Cleans, watches and explains your Windows PC, with an AI that touches nothing without your permission."),
          como=("Libera espacio, controla qué arranca con el equipo y revisa Defender y los drivers. Le preguntas «¿qué está ocupando más espacio?» y el agente lo investiga con 25 herramientas propias. No tiene consola, las carpetas del sistema están protegidas y cada cambio espera a que lo apruebes.",
                "It frees up space, controls what starts with the computer and checks Defender and drivers. Ask “what is taking up the most space?” and the agent investigates with 25 purpose-built tools. It has no shell, system folders are protected and every change waits for your approval."),
          tec="C#, .NET Framework, WinForms, MCP", repo="Nitido"),
-    dict(id="roadtoc1", nombre="RoadToC1", tipo="g", ritmo="fl1", senal="Fl G 5s", x=742, y=668, ano="2026", img="roadtoc1",
+    dict(id="roadtoc1", nombre="RoadToC1", tipo="g", ritmo="fl1", senal="Fl G 5s", x=742, y=688, ano="2026", img="roadtoc1",
          que=("La plataforma que me hice para preparar el C1 Advanced, que ya tengo.",
               "The platform I built to prepare for the C1 Advanced, which I now hold."),
          como=("Simula el examen, detecta dónde pierdes puntos y añade un tutor de IA que conoce tus errores. Más de 800 tests.",
@@ -36,7 +36,7 @@ PROYECTOS = [
                "Up to eight people swipe dishes in real time. The server has the final say, and anyone who drops out gets their seat back. 53 tests."),
          tec="Node.js, Socket.IO, PWA", repo="what-eat"),
 ]
-TFG = dict(x=560, y=748)
+TFG = dict(x=560, y=792)
 
 T = dict(
     lang=("es", "en"),

@@ -19,7 +19,7 @@
 
   addEventListener('DOMContentLoaded', () => {
     const boton = document.getElementById('turno');
-    const pintar = () => { boton.textContent = raiz.dataset.turno === 'noche' ? boton.dataset.dia : boton.dataset.noche; };
+    const pintar = () => { boton.firstElementChild.textContent = raiz.dataset.turno === 'noche' ? boton.dataset.dia : boton.dataset.noche; };
     boton.addEventListener('click', () => {
       raiz.dataset.turno = raiz.dataset.turno === 'noche' ? 'dia' : 'noche';
       try { sessionStorage.setItem('turno', raiz.dataset.turno); } catch {}

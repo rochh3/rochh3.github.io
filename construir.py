@@ -33,8 +33,8 @@ def svg():
 <g class="sondas">{sondas}</g>{rosa(1462, 800, 112)}
 <g transform="translate(593 314)"><path class="haz" d="M0 0L900 -62V62z" fill="url(#haz)"/></g>
 <path class="tierra" d="{carta['tierra']}"/>
-<g class="tierra-t"><text class="grande" x="250" y="318">Alicante</text><text x="142" y="668">Elche</text><text x="236" y="762">Santa Pola</text><text x="468" y="150">El Campello</text></g>
-<g class="mar-t"><text x="462" y="905">Isla de Tabarca</text><text x="612" y="300">Cabo de las Huertas</text><text class="grande" transform="translate(438 520) rotate(-38)">Bahía</text></g>
+<g class="tierra-t"><text class="grande" x="250" y="318">Alicante</text><text x="142" y="668">Elche</text><text x="244" y="762">Santa Pola</text><text x="468" y="150">El Campello</text></g>
+<g class="mar-t"><text x="462" y="905">Isla de Tabarca</text><text class="cabo" x="612" y="300">Cabo de las Huertas</text><text class="grande" transform="translate(438 520) rotate(-38)">Bahía</text></g>
 <circle class="faro" cx="593" cy="314" r="4"/><circle class="faro" cx="341" cy="798" r="4"/></svg>'''
 
 
@@ -61,7 +61,7 @@ def pagina(i):
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>{t['titulo']}</title>
 <meta name="description" content="{t['desc']}">
@@ -78,7 +78,7 @@ def pagina(i):
 <a class="saltar" href="#proyectos">{t['saltar']}</a>
 <header class="portada">
 <div class="carta" role="group" aria-label="{t['carta']}">{svg()}<ul class="luces">{luces}</ul></div>
-<nav><a href="#proyectos">{t['nav_p']}</a><a href="#experiencia">{t['nav_e']}</a><a href="#contacto">{t['nav_c']}</a><a href="{ruta[1-i]}" lang="{t['otro_l']}" hreflang="{t['otro_l']}">{t['otro']}</a><button type="button" id="turno" data-dia="{t['dia']}" data-noche="{t['noche']}">{t['noche']}</button></nav>
+<nav><a href="#proyectos">{t['nav_p']}</a><a href="#experiencia">{t['nav_e']}</a><a href="#contacto">{t['nav_c']}</a><a href="{ruta[1-i]}" lang="{t['otro_l']}" hreflang="{t['otro_l']}" aria-label="{t['otro']}"><span class="largo">{t['otro']}</span><span class="corto">{t['otro_l'].upper()}</span></a><button type="button" id="turno" data-dia="{t['dia']}" data-noche="{t['noche']}"><span>{t['noche']}</span></button></nav>
 <div class="cartela"><h1>Alberto Rocha</h1><p class="lema">{t['lema']}</p><p class="intro">{t['intro']}</p>
 <p class="acciones"><a class="boton" href="{cv}" download>{t['cv']}</a><a href="{C.LINKEDIN}">LinkedIn</a><a href="{C.GITHUB}">GitHub</a><a href="mailto:{C.CORREO}">Email</a></p></div>
 <div class="leyenda"><p>{t['carta']}</p><p><span class="r"><i class="lampara"></i>{t['ley_r']}</span><span class="g"><i class="lampara"></i>{t['ley_g']}</span></p><output id="posicion" aria-hidden="true"></output></div>
