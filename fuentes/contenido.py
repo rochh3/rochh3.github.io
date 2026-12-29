@@ -66,7 +66,7 @@ T = dict(
     con_t=("Busco equipo en remoto, y estoy en Alicante. Escríbeme por correo o por LinkedIn.", "I am based in Alicante and looking for a remote team. Write to me by email or on LinkedIn."),
     pie=("Costa: © colaboradores de <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>. Las profundidades son inventadas: no la uses para navegar.",
          "Coastline: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors. The depths are made up: do not use it for navigation."),
-    fallo=("¿Has encontrado un fallo en esta web? <a href=\"/.well-known/security.txt\">Cuéntamelo</a>.", "Found a flaw in this site? <a href=\"/.well-known/security.txt\">Tell me</a>."),
+    fallo=("¿Has encontrado un fallo en esta web? <a href=\"mailto:albert12082003@gmail.com?subject=Fallo%20en%20rochh3.github.io\">Escríbeme</a>. También tengo <a href=\"/.well-known/security.txt\">security.txt</a>.", "Found a flaw in this site? <a href=\"mailto:albert12082003@gmail.com?subject=Flaw%20in%20rochh3.github.io\">Email me</a>. There is also a <a href=\"/.well-known/security.txt\">security.txt</a>."),
 )
 
 EXPERIENCIA = [
