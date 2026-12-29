@@ -1,0 +1,144 @@
+@font-face{font-family:Caslon;src:url(/fonts/libre-caslon-text-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Caslon;font-style:italic;src:url(/fonts/libre-caslon-text-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Caslon Display";src:url(/fonts/libre-caslon-display-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:400;src:url(/fonts/barlow-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(/fonts/barlow-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(/fonts/barlow-600-normal.woff2) format("woff2");font-display:swap}
+
+/* Colores de una carta náutica: tierra ocre, agua somera azul, agua honda blanca, luces en magenta. */
+:root{color-scheme:light;--hondo:#f4f8f8;--medio:#dcecf1;--somero:#b5d8e5;--tierra:#ecdca9;--costa:#5b5237;--veril:#8db4c4;--tinta:#1c2b33;--suave:#4d6069;--marca:#a3195f;--linea:#b9cbd2;--papel:#f4f8f8;--rojo:#c8281e;--verde:#12804a;--ambar:#b87a00;--halo:0}
+:root[data-turno=noche]{color-scheme:dark;--hondo:#0d2030;--medio:#112a3d;--somero:#17374c;--tierra:#2e2c22;--costa:#8b8058;--veril:#29516a;--tinta:#e6eef0;--suave:#a3b7c0;--marca:#f08abb;--linea:#28485c;--papel:#0d2030;--rojo:#ff6a55;--verde:#5fdc94;--ambar:#ffd35c;--halo:1}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:2rem;-webkit-text-size-adjust:100%}
+body{background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.6 Barlow,system-ui,sans-serif;transition:background-color .6s,color .6s}
+h1,h2,h3{font-weight:400;text-wrap:balance}
+a{color:inherit;text-decoration-color:var(--marca);text-decoration-thickness:1px;text-underline-offset:.25em}
+a:hover{color:var(--marca)}
+:focus-visible{outline:2px solid var(--marca);outline-offset:4px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.saltar{position:absolute;left:-99rem;z-index:9;background:var(--papel);padding:.6rem 1rem}
+.saltar:focus{left:1rem;top:1rem}
+
+/* Portada */
+.portada{position:relative;min-height:max(100svh,40rem);overflow:hidden;background:var(--hondo);display:grid;align-items:center;border-bottom:1px solid var(--costa)}
+/* Al recortar por los lados se conserva el punto donde empieza el texto (57 %). */
+.carta{position:absolute;left:57%;top:50%;height:max(100%,62.5vw);aspect-ratio:1.6;transform:translate(-57%,-50%)}
+.carta svg{display:block;width:100%;height:100%}
+.hondo{fill:var(--hondo)}.medio{fill:var(--medio)}.somero{fill:var(--somero)}
+.tierra{fill:var(--tierra);stroke:var(--costa);stroke-width:1.4;stroke-linejoin:round}
+.hondo,.medio,.somero,.tierra{transition:fill .6s}
+.veriles{fill:none;stroke:var(--veril);stroke-width:.8}
+.reticula{stroke:var(--veril);stroke-width:.6;opacity:.55}
+.sondas{fill:var(--suave);font:400 11px Barlow,sans-serif;text-anchor:middle;opacity:.72}
+.tierra-t{fill:var(--tinta);font:500 15px Barlow,sans-serif}.tierra-t .grande{font-size:25px}
+.mar-t{fill:var(--suave);font:italic 14px Caslon,serif}.mar-t .grande{font-size:25px;letter-spacing:.3em;opacity:.8}
+.rosa{fill:none;stroke:var(--marca);stroke-width:.9;opacity:.5}.rosa .aguja{fill:var(--marca)}
+.faro{fill:var(--marca)}
+.haz{opacity:0}
+[data-turno=noche] .haz{opacity:.75;animation:girar 24s linear infinite}
+@keyframes girar{to{transform:rotate(1turn)}}
+
+.r{--luz:var(--rojo)}.g{--luz:var(--verde)}.y{--luz:var(--ambar)}
+.lampara{position:relative;display:inline-block;flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--luz)}
+.lampara::after{content:"";position:absolute;inset:-1.5rem;border-radius:50%;background:radial-gradient(circle,var(--luz),transparent 62%);opacity:calc(var(--halo)*.6);pointer-events:none}
+.obra .lampara{background:none;border:1.5px dashed var(--suave)}.obra .lampara::after{content:none}
+.leyenda .lampara::after{content:none}
+/* Ritmos de los faros: destellos (Fl), ocultaciones (Oc), isofase (Iso). */
+[data-turno=noche] .fl1{animation:fl1 5s infinite}[data-turno=noche] .fl2{animation:fl2 8s infinite}[data-turno=noche] .fl3{animation:fl3 10s infinite}[data-turno=noche] .oc{animation:oc 6s infinite}[data-turno=noche] .iso{animation:iso 4s infinite}
+@keyframes fl1{0%,18%{opacity:1}30%,92%{opacity:.16}}
+@keyframes fl2{0%,8%{opacity:1}14%,20%{opacity:.16}25%,33%{opacity:1}42%,95%{opacity:.16}}
+@keyframes fl3{0%,6%{opacity:1}11%,16%{opacity:.16}20%,26%{opacity:1}31%,36%{opacity:.16}40%,46%{opacity:1}54%,96%{opacity:.16}}
+@keyframes oc{0%,70%{opacity:1}78%,92%{opacity:.16}}
+@keyframes iso{0%,45%{opacity:1}52%,95%{opacity:.16}}
+
+.luces{list-style:none;padding:0}
+.luz{position:absolute;display:grid;grid-template-columns:auto auto;column-gap:.55rem;align-items:center;transform:translate(-.35rem,-.8rem);text-decoration:none;white-space:nowrap;line-height:1.25}
+.luz::before{content:"";position:absolute;inset:-.45rem -.6rem}
+.luz b{font:italic 1.05rem/1.4 Caslon,serif}
+.luz small{grid-column:2;font-size:.78rem;color:var(--marca)}
+.obra small{color:var(--suave)}
+.luz:hover b,.luz:focus-visible b{text-decoration:underline;text-decoration-color:var(--marca);text-underline-offset:.2em}
+
+nav{position:absolute;z-index:2;top:1.6rem;right:clamp(1.25rem,4vw,4rem);display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-weight:500;font-size:.98rem}
+nav a{text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+nav button{min-width:7.2em;text-align:right}
+nav a:hover,nav button:hover{color:var(--marca);text-decoration:underline;text-underline-offset:.3em}
+.cartela{position:relative;margin-left:58%;padding:5rem clamp(1.25rem,4vw,4rem) 6rem 0;max-width:calc(42% + 0px);width:42%}
+h1{font:400 clamp(3.2rem,6vw,6rem)/.98 "Caslon Display",serif;letter-spacing:-.015em}
+.lema{font:italic clamp(1.25rem,1.75vw,1.65rem)/1.35 Caslon,serif;margin:1.1rem 0 1.3rem;color:var(--marca);text-wrap:balance}
+.intro{max-width:33rem;text-wrap:pretty}
+b{font-weight:600}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.5rem;margin-top:1.8rem;font-weight:500}
+.boton{background:var(--tinta);color:var(--papel);padding:.7rem 1.25rem;border-radius:2px;text-decoration:none}
+.boton:hover{background:var(--marca);color:var(--papel)}
+.leyenda{position:absolute;right:clamp(1.25rem,4vw,4rem);bottom:1.4rem;left:58%;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;font-size:.88rem;color:var(--suave)}
+.leyenda span{display:inline-flex;align-items:center;gap:.45rem;margin-right:1.1rem}
+.leyenda .lampara{width:.55rem;height:.55rem}
+#posicion{font-variant-numeric:tabular-nums;white-space:pre}
+
+/* Contenido */
+main{max-width:77rem;margin:auto;padding:0 clamp(1.25rem,4vw,4rem)}
+section{padding-top:clamp(4.5rem,9vw,8rem)}
+.cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.6rem 3rem;margin-bottom:2.2rem}
+.cabeza p{max-width:27rem;color:var(--suave);text-wrap:pretty}
+h2{font:400 clamp(2.4rem,4.6vw,4rem)/1.05 "Caslon Display",serif;letter-spacing:-.01em}
+.ficha{display:grid;grid-template-columns:9rem minmax(0,1fr) minmax(0,19rem);gap:1rem 2.5rem;padding:2.2rem 0;border-top:1px solid var(--linea);align-items:start}
+.senal{display:grid;grid-template-columns:auto 1fr;gap:.1rem .8rem;align-items:center;font-size:.92rem;color:var(--suave);padding-top:.45rem}
+.senal span:last-child{grid-column:2}
+.senal span:nth-child(2){color:var(--marca)}
+.obra .senal span:nth-child(2){color:var(--suave)}
+h3{font:400 1.75rem/1.2 Caslon,serif}
+.que{font-size:1.2rem;line-height:1.45;margin:.35rem 0 .7rem;text-wrap:pretty}
+.texto>p{max-width:36rem}
+.texto>p:not(.que):not(.enlaces){color:var(--suave)}
+.tec{margin-top:.7rem;font-size:.95rem}
+.enlaces{display:flex;gap:1.4rem;margin-top:.8rem;font-weight:500}
+.foto{display:block;overflow:hidden;border-radius:3px;border:1px solid var(--linea);aspect-ratio:16/10;background:var(--somero)}
+.foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.f-what-eat img{object-position:50% 42%}.f-sintonia img{object-position:50% 22%}
+.foto:hover img{transform:scale(1.025)}
+.mayor{grid-template-columns:9rem minmax(0,1fr) minmax(0,33rem);padding:2.8rem 0}
+.mayor h3{font-size:2.5rem}
+.sin-foto{grid-template-columns:9rem minmax(0,1fr)}
+.ficha:target h3{color:var(--marca)}
+.bitacora{list-style:none;padding:0}
+.bitacora>li{display:grid;grid-template-columns:9rem 1fr;gap:.3rem 2.5rem;padding:1.6rem 0;border-top:1px solid var(--linea)}
+.cuando{color:var(--marca);padding-top:.35rem;font-size:.98rem}
+.bitacora h3{font-size:1.5rem}
+.donde{color:var(--suave)}
+.bitacora ul{padding-left:1.1rem;margin-top:.8rem;max-width:42rem}
+.bitacora ul li{margin:.35rem 0}.bitacora ul li::marker{color:var(--marca)}
+dl>div{display:grid;grid-template-columns:14rem 1fr;gap:.2rem 2.5rem;padding:1.1rem 0;border-top:1px solid var(--linea)}
+dt{font:italic 1.15rem/1.5 Caslon,serif}
+#contacto{padding-bottom:clamp(4.5rem,9vw,8rem)}
+#contacto>p{max-width:34rem;margin-top:1rem}
+#contacto .correo{max-width:none;font:400 clamp(1.3rem,3.6vw,2.7rem)/1.3 "Caslon Display",serif;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--linea);padding:1.6rem clamp(1.25rem,4vw,4rem) 2.2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem;font-size:.9rem;color:var(--suave)}
+
+@media(max-width:72rem){
+.portada{--alto:max(30rem,62.5vw);display:block;min-height:0;padding-top:calc(var(--alto) + 3.4rem)}
+.carta{top:3.4rem;height:var(--alto);transform:none;left:0}
+nav{left:0;right:0;top:0;height:3.4rem;align-items:center;padding:0 clamp(1.25rem,4vw,4rem);background:var(--papel);border-bottom:1px solid var(--costa)}
+nav button{margin-left:auto}
+.cartela{margin:0;width:auto;max-width:none;padding:2.2rem clamp(1.25rem,4vw,4rem) 1.6rem;background:var(--papel);border-top:1px solid var(--costa)}
+.leyenda{position:static;padding:0 clamp(1.25rem,4vw,4rem) 1.8rem;background:var(--papel)}
+}
+@media(max-width:52rem){
+.rosa,#posicion{display:none}
+.ficha,.mayor,.sin-foto,.bitacora>li,dl>div{grid-template-columns:minmax(0,1fr)}
+.senal{display:flex;gap:.8rem}
+.foto{margin-top:.4rem}
+}
+@media(max-width:36rem){
+.portada{padding-top:calc(var(--alto) + 5.2rem)}
+.carta{left:-8.5rem;top:5.2rem}
+nav{height:5.2rem;align-content:center;gap:.2rem 1.15rem}
+nav button{margin:0;text-align:left}
+}
+@media(max-height:46rem) and (min-width:72rem){.rosa{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}[data-turno=noche] .haz{opacity:.4}}
+@media print{.carta,nav,.leyenda,.foto{display:none}.portada{min-height:0}.cartela{margin:0;width:auto;max-width:none}}
+
+/* posiciones en la carta */
+.p-collie{left:46.75%;top:31.80%}.p-easycab{left:40.00%;top:45.20%}.p-nitido{left:50.38%;top:50.00%}.p-roadtoc1{left:43.75%;top:62.20%}.p-what-eat{left:35.00%;top:57.20%}.p-sintonia{left:50.00%;top:71.60%}.p-hundir-la-flota{left:37.25%;top:79.20%}.p-tfg{left:29.75%;top:67.60%}
