@@ -7,11 +7,11 @@ LINKEDIN = "https://www.linkedin.com/in/alberto-rocha-sanchez-1b16712b4"
 # tipo: r = seguridad, g = aplicación. ritmo: clase CSS de la luz. (x, y): sitio en la carta de 1600x1000.
 PROYECTOS = [
     dict(id="collie", nombre="Collie", tipo="r", ritmo="fl2", senal="Fl(2) R 8s", x=748, y=318, ano="2026", img="collie_{l}",
-         que=("Un sitio donde guardar lo que saben tus IAs, con revisión de seguridad antes de instalar nada.",
-              "One place for everything your AIs know, with a security review before anything is installed."),
-         como=("Una skill es código que tu IA ejecuta, así que Collie la escanea: instrucciones ocultas, ejecución remota y robo de credenciales. Su API local se defiende de CSRF y DNS rebinding. Node.js sin dependencias, servidor MCP propio y 51 tests.",
-               "A skill is code your AI runs, so Collie scans it for hidden instructions, remote execution and credential theft. Its local API is hardened against CSRF and DNS rebinding. Dependency-free Node.js, its own MCP server and 51 tests."),
-         tec="Node.js, MCP, CSP", repo="Collie"),
+         que=("Un hub visual para gestionar lo que saben tus IAs.",
+              "A visual hub to manage what your AIs know."),
+         como=("Reúne metodologías, conocimiento, skills y conectores MCP en una bóveda Markdown y los instala en Claude Code, Codex, Gemini CLI y Cursor. Antes revisa los riesgos: instrucciones ocultas, ejecución remota y robo de credenciales. Sin dependencias, con servidor MCP propio y 51 tests.",
+               "It keeps methods, knowledge, skills and MCP connectors in a Markdown vault and installs them in Claude Code, Codex, Gemini CLI and Cursor. First it checks the risks: hidden instructions, remote execution and credential theft. No dependencies, its own MCP server and 51 tests."),
+         tec="Node.js, JavaScript, MCP, Markdown", repo="Collie"),
     dict(id="easycab", nombre="EasyCab", tipo="r", ritmo="fl3", senal="Fl(3) R 10s", x=640, y=452, ano="2024–25", img="easycab",
          que=("Una flota de taxis autónomos que sigue funcionando cuando algo se cae.",
               "A fleet of autonomous taxis that keeps running when something goes down."),
