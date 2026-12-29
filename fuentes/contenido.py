@@ -4,7 +4,7 @@ CORREO = "albert12082003@gmail.com"
 GITHUB = "https://github.com/rochh3"
 LINKEDIN = "https://www.linkedin.com/in/alberto-rocha-sanchez-1b16712b4"
 
-# tipo: r = seguridad, g = aplicación, y = juego. ritmo: clase CSS de la luz. (x, y): sitio en la carta de 1600x1000.
+# tipo: r = seguridad, g = aplicación. ritmo: clase CSS de la luz. (x, y): sitio en la carta de 1600x1000.
 PROYECTOS = [
     dict(id="collie", nombre="Collie", tipo="r", ritmo="fl2", senal="Fl(2) R 8s", x=748, y=318, ano="2026", img="collie_{l}",
          que=("Un sitio donde guardar lo que saben tus IAs, con revisión de seguridad antes de instalar nada.",
@@ -24,27 +24,19 @@ PROYECTOS = [
          como=("El agente mide el equipo por MCP, explica lo que encuentra y espera tu aprobación para cada cambio.",
                "The agent inspects the computer over MCP, explains what it finds and waits for your approval on every change."),
          tec="C#, .NET, MCP", repo="Nitido"),
-    dict(id="roadtoc1", nombre="RoadToC1", tipo="g", ritmo="fl1", senal="Fl G 5s", x=700, y=622, ano="2026", img="roadtoc1",
+    dict(id="roadtoc1", nombre="RoadToC1", tipo="g", ritmo="fl1", senal="Fl G 5s", x=742, y=668, ano="2026", img="roadtoc1",
          que=("La plataforma que me hice para preparar el C1 Advanced, que ya tengo.",
               "The platform I built to prepare for the C1 Advanced, which I now hold."),
          como=("Simula el examen, detecta dónde pierdes puntos y añade un tutor de IA que conoce tus errores. Más de 800 tests.",
                "It simulates the exam, shows where you lose marks and adds an AI tutor that knows your mistakes. More than 800 tests."),
          tec="TypeScript, React, Hono, SQLite", repo="RoadToC1"),
-    dict(id="what-eat", nombre="what·eat", tipo="g", ritmo="oc", senal="Oc G 6s", x=560, y=572, ano="2026", img="whateat",
+    dict(id="what-eat", nombre="what·eat", tipo="g", ritmo="oc", senal="Oc G 6s", x=590, y=596, ano="2026", img="whateat",
          que=("Decidir en grupo qué se cena, sin discutir.", "Deciding what a group eats, without the argument."),
          como=("Hasta ocho personas deslizan platos en tiempo real. El servidor tiene la última palabra y quien pierde la conexión vuelve a su sitio. 53 tests.",
                "Up to eight people swipe dishes in real time. The server has the final say, and anyone who drops out gets their seat back. 53 tests."),
          tec="Node.js, Socket.IO, PWA", repo="what-eat"),
-    dict(id="sintonia", nombre="Sintonía", tipo="y", ritmo="fl2", senal="Fl(2) Y 8s", x=800, y=716, ano="2026", img="sintonia",
-         que=("Un juego para dos: una pista, un espectro y a ver si pensáis igual.", "A game for two: one clue, one spectrum, and a test of whether you think alike."),
-         como=("En un dispositivo o en dos, en tiempo real y con reconexión.", "On one device or two, in real time and with reconnection."),
-         tec="Node.js, Socket.IO", repo="Wave-length"),
-    dict(id="hundir-la-flota", nombre=("Hundir la flota", "Battleship"), tipo="y", ritmo="fl1", senal="Fl Y 5s", x=596, y=792, ano="2026", img="flota",
-         que=("El clásico, multijugador y en el navegador.", "The classic, multiplayer and in the browser."),
-         como=("Partidas en tiempo real para dos. El servidor gratuito tarda unos 30 segundos en despertar.", "Real-time matches for two. The free server takes about 30 seconds to wake up."),
-         tec="Node.js, Express, Socket.IO", repo="Hundir_la_flota", web="https://hundir-la-flota.onrender.com"),
 ]
-TFG = dict(x=476, y=676)
+TFG = dict(x=560, y=748)
 
 T = dict(
     lang=("es", "en"),
@@ -60,11 +52,11 @@ T = dict(
            "I work in cybersecurity. I have assessed web applications and APIs, and automated the security of their deployments. I am finishing a degree in Computer Engineering at the University of Alicante and looking for a remote role in <b>cybersecurity, DevSecOps or cloud</b>."),
     cv=("Descargar CV", "Download CV"),
     carta=("Carta de la bahía de Alicante. Cada luz es un proyecto.", "Chart of the Bay of Alicante. Each light is a project."),
-    ley_r=("seguridad", "security"), ley_g=("aplicaciones", "applications"), ley_y=("juegos", "games"),
+    ley_r=("seguridad", "security"), ley_g=("aplicaciones", "applications"),
     proyectos=("Proyectos", "Projects"),
     proy_intro=("Los marinos usan un libro de faros para saber qué luz están viendo. Este es el mío.",
                 "Sailors use a list of lights to know which one they are looking at. This is mine."),
-    codigo=("Código", "Code"), jugar=("Jugar", "Play"),
+    codigo=("Código", "Code"),
     tfg_c=("TFG", "Thesis"),
     tfg_n=("Trabajo Fin de Grado", "Bachelor's thesis"), tfg_s=("en construcción", "under construction"),
     tfg=("Arquitectura distribuida edge-cloud para sistemas AIoT, segura y eficiente.", "A secure and efficient distributed edge-cloud architecture for AIoT systems."),

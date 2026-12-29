@@ -48,10 +48,9 @@ def pagina(i):
     for n, p in enumerate(C.PROYECTOS):
         img = p["img"] and p["img"].format(l=t["lang"])
         foto = f'<a class="foto f-{p['id']}" href="{C.GITHUB}/{p["repo"]}" tabindex="-1" aria-hidden="true"><img src="/img/{img}.webp" alt="" loading="lazy" {TAM[img]}></a>' if img else ""
-        jugar = f'<a href="{p["web"]}">{t["jugar"]}</a>' if p.get("web") else ""
         fichas += f'''<article id="{p['id']}" class="ficha {p['tipo']}{' mayor' if n < 2 else ''}{'' if img else ' sin-foto'}">
 <div class="senal"><i class="lampara {p['ritmo']}"></i><span>{p['senal']}</span><span>{p['ano']}</span></div>
-<div class="texto"><h3>{s(p['nombre'])}</h3><p class="que">{s(p['que'])}</p><p>{s(p['como'])}</p><p class="tec">{p['tec']}</p><p class="enlaces"><a href="{C.GITHUB}/{p['repo']}">{t['codigo']}<span class="sr">: {s(p['nombre'])}</span></a>{jugar}</p></div>{foto}</article>'''
+<div class="texto"><h3>{s(p['nombre'])}</h3><p class="que">{s(p['que'])}</p><p>{s(p['como'])}</p><p class="tec">{p['tec']}</p><p class="enlaces"><a href="{C.GITHUB}/{p['repo']}">{t['codigo']}<span class="sr">: {s(p['nombre'])}</span></a></p></div>{foto}</article>'''
     fichas += f'<article id="tfg" class="ficha obra sin-foto"><div class="senal"><i class="lampara"></i><span>{t["tfg_s"]}</span><span>2027</span></div><div class="texto"><h3>{t["tfg_n"]}</h3><p class="que">{t["tfg"]}</p></div></article>'
     exp = "".join(f'<li><p class="cuando">{s(c)}</p><div><h3>{s(q)}</h3><p class="donde">{s(d)}</p>{"<ul>" + "".join(f"<li>{s(x)}</li>" for x in l) + "</ul>" if l else ""}</div></li>' for c, q, d, l in C.EXPERIENCIA)
     her = "".join(f"<div><dt>{s(a)}</dt><dd>{s(b)}</dd></div>" for a, b in C.HERRAMIENTAS)
@@ -82,7 +81,7 @@ def pagina(i):
 <nav><a href="#proyectos">{t['nav_p']}</a><a href="#experiencia">{t['nav_e']}</a><a href="#contacto">{t['nav_c']}</a><a href="{ruta[1-i]}" lang="{t['otro_l']}" hreflang="{t['otro_l']}">{t['otro']}</a><button type="button" id="turno" data-dia="{t['dia']}" data-noche="{t['noche']}">{t['noche']}</button></nav>
 <div class="cartela"><h1>Alberto Rocha</h1><p class="lema">{t['lema']}</p><p class="intro">{t['intro']}</p>
 <p class="acciones"><a class="boton" href="{cv}" download>{t['cv']}</a><a href="{C.LINKEDIN}">LinkedIn</a><a href="{C.GITHUB}">GitHub</a><a href="mailto:{C.CORREO}">Email</a></p></div>
-<div class="leyenda"><p>{t['carta']}</p><p><span class="r"><i class="lampara"></i>{t['ley_r']}</span><span class="g"><i class="lampara"></i>{t['ley_g']}</span><span class="y"><i class="lampara"></i>{t['ley_y']}</span></p><output id="posicion" aria-hidden="true"></output></div>
+<div class="leyenda"><p>{t['carta']}</p><p><span class="r"><i class="lampara"></i>{t['ley_r']}</span><span class="g"><i class="lampara"></i>{t['ley_g']}</span></p><output id="posicion" aria-hidden="true"></output></div>
 </header>
 <main>
 <section id="proyectos"><div class="cabeza"><h2>{t['proyectos']}</h2><p>{t['proy_intro']}</p></div>{fichas}</section>
