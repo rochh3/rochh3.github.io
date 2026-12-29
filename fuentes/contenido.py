@@ -62,7 +62,7 @@ T = dict(
     tfg=("Arquitectura distribuida edge-cloud para sistemas AIoT, segura y eficiente.", "A secure and efficient distributed edge-cloud architecture for AIoT systems."),
     exp=("Experiencia", "Experience"),
     her=("Con qué trabajo", "What I work with"),
-    con=("¿Hablamos?", "Let's talk"),
+    con=("Contacto", "Contact"),
     con_t=("Busco equipo en remoto, y estoy en Alicante. Escríbeme por correo o por LinkedIn.", "I am based in Alicante and looking for a remote team. Write to me by email or on LinkedIn."),
     pie=("Costa: © colaboradores de <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>. Las profundidades son inventadas: no la uses para navegar.",
          "Coastline: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors. The depths are made up: do not use it for navigation."),
