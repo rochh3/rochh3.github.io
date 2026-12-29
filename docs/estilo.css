@@ -164,6 +164,9 @@ nav{font-size:.86rem;padding:0 1rem}nav a,nav button{min-width:2.2rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}[data-turno=noche] .haz{opacity:.4}}
 @media print{.carta,nav,.leyenda,.foto{display:none}.portada{min-height:0}.cartela{margin:0;width:auto;max-width:none}}
+/* La brújula solo sale donde no pisa las coordenadas. */
+@media(max-width:88rem){.rosa{display:none}}
+@media(min-width:88.01rem){.leyenda{max-width:25rem}}
 
 /* posiciones en la carta */
 .p-collie{left:46.75%;top:31.80%}.p-easycab{left:40.00%;top:45.20%}.p-nitido{left:50.38%;top:54.50%}.p-roadtoc1{left:46.38%;top:68.80%}.p-what-eat{left:36.88%;top:59.60%}.p-tfg{left:35.00%;top:79.20%}
