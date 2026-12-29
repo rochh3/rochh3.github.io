@@ -67,7 +67,7 @@ def pagina(i):
 <meta name="description" content="{t['desc']}">
 <link rel="canonical" href="{C.SITIO}{ruta[i]}">
 <link rel="alternate" hreflang="es" href="{C.SITIO}/"><link rel="alternate" hreflang="en" href="{C.SITIO}/en/">
-<meta property="og:title" content="{t['titulo']}"><meta property="og:description" content="{t['desc']}"><meta property="og:type" content="website"><meta property="og:url" content="{C.SITIO}{ruta[i]}"><meta property="og:image" content="{C.SITIO}/img/og-{t['lang']}.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{t['titulo']}"><meta property="og:description" content="{t['desc']}"><meta property="og:type" content="website"><meta property="og:url" content="{C.SITIO}{ruta[i]}"><meta property="og:image" content="{C.SITIO}/img/og-{t['lang']}.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{t['titulo']}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/libre-caslon-display-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilo.css">
@@ -112,6 +112,7 @@ TAM = {f.stem: tam_webp(f) for f in (P / "img").glob("*.webp")}
 (P / "index.html").write_text(pagina(0))
 (P / "en/index.html").write_text(pagina(1))
 (P / ".nojekyll").touch()
+(P / "robots.txt").write_text("User-agent: *\nAllow: /\n")
 (P / ".well-known/security.txt").write_text(f"Contact: mailto:{C.CORREO}\nExpires: 2027-12-28T00:00:00.000Z\nPreferred-Languages: es, en\nCanonical: {C.SITIO}/.well-known/security.txt\n")
 pos = "".join(f".p-{p['id']}{{left:{p['x']/16:.2f}%;top:{p['y']/10:.2f}%}}" for p in C.PROYECTOS + [dict(C.TFG, id="tfg")])
 (P / "estilo.css").write_text((R / "fuentes/estilo.css").read_text() + "\n/* posiciones en la carta */\n" + pos + "\n")
