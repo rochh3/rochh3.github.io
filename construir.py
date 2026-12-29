@@ -45,10 +45,10 @@ def pagina(i):
     luces = "".join(f'<li><a class="luz {p["tipo"]} p-{p["id"]}" href="#{p["id"]}"><i class="lampara {p["ritmo"]}"></i><b>{s(p["nombre"])}</b><small>{p["senal"]}</small></a></li>' for p in C.PROYECTOS)
     luces += f'<li><a class="luz obra p-tfg" href="#tfg"><i class="lampara"></i><b>{t["tfg_c"]}</b><small>{t["tfg_s"]}</small></a></li>'
     fichas = ""
-    for n, p in enumerate(C.PROYECTOS):
+    for p in C.PROYECTOS:
         img = p["img"] and p["img"].format(l=t["lang"])
         foto = f'<a class="foto f-{p['id']}" href="{C.GITHUB}/{p["repo"]}" tabindex="-1" aria-hidden="true"><img src="/img/{img}.webp" alt="" loading="lazy" {TAM[img]}></a>' if img else ""
-        fichas += f'''<article id="{p['id']}" class="ficha {p['tipo']}{' mayor' if n < 2 else ''}{'' if img else ' sin-foto'}">
+        fichas += f'''<article id="{p['id']}" class="ficha {p['tipo']}{'' if img else ' sin-foto'}">
 <div class="senal"><i class="lampara {p['ritmo']}"></i><span>{p['senal']}</span><span>{p['ano']}</span></div>
 <div class="texto"><h3>{s(p['nombre'])}</h3><p class="que">{s(p['que'])}</p><p>{s(p['como'])}</p><p class="tec">{p['tec']}</p><p class="enlaces"><a href="{C.GITHUB}/{p['repo']}">{t['codigo']}<span class="sr">: {s(p['nombre'])}</span></a></p></div>{foto}</article>'''
     fichas += f'<article id="tfg" class="ficha obra sin-foto"><div class="senal"><i class="lampara"></i><span>{t["tfg_s"]}</span><span>2027</span></div><div class="texto"><h3>{t["tfg_n"]}</h3><p class="que">{t["tfg"]}</p></div></article>'

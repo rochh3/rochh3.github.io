@@ -83,23 +83,21 @@ section{padding-top:clamp(4.5rem,9vw,8rem)}
 .cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.6rem 3rem;margin-bottom:2.2rem}
 .cabeza p{max-width:27rem;color:var(--suave);text-wrap:pretty}
 h2{font:400 clamp(2.4rem,4.6vw,4rem)/1.05 "Caslon Display",serif;letter-spacing:-.01em}
-.ficha{display:grid;grid-template-columns:9rem minmax(0,1fr) minmax(0,19rem);gap:1rem 2.5rem;padding:2.2rem 0;border-top:1px solid var(--linea);align-items:start}
+.ficha{display:grid;grid-template-columns:9rem minmax(0,1fr) 11rem;gap:1rem 2.5rem;padding:1.8rem 0;border-top:1px solid var(--linea);align-items:start}
 .senal{display:grid;grid-template-columns:auto 1fr;gap:.1rem .8rem;align-items:center;font-size:.92rem;color:var(--suave);padding-top:.45rem}
 .senal span:last-child{grid-column:2}
 .senal span:nth-child(2){color:var(--marca)}
 .obra .senal span:nth-child(2){color:var(--suave)}
 h3{font:400 1.75rem/1.2 Caslon,serif}
 .que{font-size:1.2rem;line-height:1.45;margin:.35rem 0 .7rem;text-wrap:pretty}
-.texto>p{max-width:36rem}
+.texto>p{max-width:42rem}
 .texto>p:not(.que):not(.enlaces){color:var(--suave)}
 .tec{margin-top:.7rem;font-size:.95rem}
 .enlaces{display:flex;gap:1.4rem;margin-top:.8rem;font-weight:500}
-.foto{display:block;overflow:hidden;border-radius:3px;border:1px solid var(--linea);aspect-ratio:16/10;background:var(--somero)}
+.foto{display:block;overflow:hidden;margin-top:.4rem;border-radius:3px;border:1px solid var(--linea);aspect-ratio:16/10;background:var(--somero)}
 .foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
 
 .foto:hover img{transform:scale(1.025)}
-.mayor{grid-template-columns:9rem minmax(0,1fr) minmax(0,33rem);padding:2.8rem 0}
-.mayor h3{font-size:2.5rem}
 .sin-foto{grid-template-columns:9rem minmax(0,1fr)}
 .ficha:target h3{color:var(--marca)}
 .bitacora{list-style:none;padding:0}
@@ -126,9 +124,9 @@ nav button{margin-left:auto}
 }
 @media(max-width:52rem){
 .rosa,#posicion{display:none}
-.ficha,.mayor,.sin-foto,.bitacora>li,dl>div{grid-template-columns:minmax(0,1fr)}
+.ficha,.sin-foto,.bitacora>li,dl>div{grid-template-columns:minmax(0,1fr)}
 .senal{display:flex;gap:.8rem}
-.foto{margin-top:.4rem}
+.foto{width:9rem}
 }
 @media(max-width:36rem){
 .portada{padding-top:calc(var(--alto) + 5.2rem)}
